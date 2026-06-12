@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CEHUNTIAU6171</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root{
+      --primary:#083d77;
+      --primary-dark:#062c56;
+      --secondary:#f79039;
+      --bg:#eef3f9;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --border:#dbe4ee;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    header{
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:white;
+      padding:35px 20px 110px;
+    }
+
+    .topbar{
+      max-width:1250px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .logo-area h1{
+      font-size:2.4rem;
+      font-weight:800;
+    }
+
+    .logo-area p{
+      margin-top:8px;
+      line-height:1.8;
+      color:rgba(255,255,255,0.88);
+    }
+
+    .status{
+      background:rgba(255,255,255,0.12);
+      padding:14px 18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(10px);
+    }
+
+    .hero{
+      max-width:1250px;
+      margin:-70px auto 0;
+      background:white;
+      border-radius:28px;
+      padding:34px;
+      box-shadow:0 18px 48px rgba(0,0,0,0.12);
+    }
+
+    .hero h2{
+      color:var(--primary-dark);
+      margin-bottom:14px;
+      line-height:1.4;
+    }
+
+    .hero p{
+      color:var(--muted);
+      line-height:1.9;
+    }
+
+    .search-area{
+      margin-top:24px;
+      display:grid;
+      grid-template-columns:1fr 220px;
+      gap:16px;
+    }
+
+    .search-box,
+    .filter-box{
+      padding:16px;
+      border-radius:18px;
+      border:1px solid var(--border);
+      background:#f8fafc;
+      font-size:1rem;
+      outline:none;
+    }
+
+    .container{
+      max-width:1250px;
+      margin:auto;
+      padding:34px 20px 70px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      margin-bottom:36px;
+    }
+
+    .stat-card{
+      background:white;
+      padding:26px;
+      border-radius:24px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.06);
+      position:relative;
+    }
+
+    .stat-card::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:6px;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+      border-radius:24px 24px 0 0;
+    }
+
+    .stat-card h3{
+      color:var(--muted);
+      margin-bottom:12px;
+      font-size:0.95rem;
+    }
+
+    .stat-card p{
+      font-size:2.2rem;
+      font-weight:800;
+      color:var(--primary);
+    }
+
+    .section-title{
+      margin-bottom:24px;
+    }
+
+    .section-title h2{
+      color:var(--primary-dark);
+      margin-bottom:8px;
+    }
+
+    .section-title p{
+      color:var(--muted);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+      gap:28px;
+    }
+
+    .card{
+      background:white;
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:0 14px 40px rgba(0,0,0,0.07);
+      transition:0.25s ease;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card img{
+      width:100%;
+      height:360px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      flex:1;
+    }
+
+    .badge{
+      display:inline-block;
+      background:#e7f0ff;
+      color:var(--primary);
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:0.82rem;
+      font-weight:700;
+      margin-bottom:16px;
+      width:fit-content;
+    }
+
+    .card h3{
+      line-height:1.6;
+      margin-bottom:14px;
+      color:var(--primary-dark);
+      font-size:1.1rem;
+    }
+
+    .meta{
+      color:var(--muted);
+      line-height:1.8;
+      font-size:0.94rem;
+      margin-bottom:22px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:12px;
+      margin-top:auto;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      flex:1;
+      text-decoration:none;
+      text-align:center;
+      padding:13px 14px;
+      border-radius:16px;
+      font-weight:700;
+      font-size:0.92rem;
+      transition:0.2s ease;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:white;
+    }
+
+    .btn-secondary{
+      background:#fff1e4;
+      color:#c46b1c;
+    }
+
+    footer{
+      background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+      color:white;
+      padding:34px 20px;
+      text-align:center;
+      margin-top:60px;
+    }
+
+    .credit{
+      margin-top:10px;
+      color:#ffca96;
+      font-weight:600;
+    }
+
+    @media(max-width:768px){
+
+      .search-area{
+        grid-template-columns:1fr;
+      }
+
+      .logo-area h1{
+        font-size:1.8rem;
+      }
+
+      .hero{
+        padding:24px;
+      }
+
+      .card img{
+        height:300px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="topbar">
+
+    <div class="logo-area">
+
+      <h1>CEHUNTIAU6171</h1>
+
+      <p>
+        Central Hub Unduhan dan Arsip Statistik Terpadu<br>
+        BPS Kota Pontianak
+      </p>
+
+    </div>
+
+    <div class="status">
+      🟢 Layanan akses publikasi tersedia
+    </div>
+
+  </div>
+
+</header>
+
+<section class="hero">
+
+  <h2>
+    Portal Arsip dan Publikasi Statistik Kota Pontianak
+  </h2>
+
+  <p>
+    CEHUNTIAU6171 merupakan inovasi Pelayanan Statistik Terpadu (PST)
+    yang menyediakan akses cepat terhadap publikasi dan Berita Resmi Statistik
+    BPS Kota Pontianak sebagai layanan alternatif akses arsip statistik digital.
+  </p>
+
+  <div class="search-area">
+
+    <input
+      type="text"
+      class="search-box"
+      id="searchInput"
+      placeholder="Cari publikasi, inflasi, kemiskinan, IPM..."
+    >
+
+    <select class="filter-box" id="filterKategori">
+
+      <option value="all">Semua Kategori</option>
+      <option value="Publikasi">Publikasi</option>
+      <option value="BRS">BRS</option>
+
+    </select>
+
+  </div>
+
+</section>
+
+<div class="container">
+
+  <section class="stats">
+
+    <div class="stat-card">
+      <h3>Total Dokumen</h3>
+      <p id="totalDocs">0</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Publikasi</h3>
+      <p id="totalPublikasi">0</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total BRS</h3>
+      <p id="totalBRS">0</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Tahun Terbaru</h3>
+      <p id="latestYear">-</p>
+    </div>
+
+  </section>
+
+  <div class="section-title">
+
+    <h2>Dokumen Statistik</h2>
+
+    <p>
+      Publikasi dan Berita Resmi Statistik terbaru
+    </p>
+
+  </div>
+
+  <div class="cards" id="cardsContainer"></div>
+
+</div>
+
+<footer>
+
+  <p>
+    © 2026 CEHUNTIAU6171 · PST BPS Kota Pontianak
+  </p>
+
+  <p class="credit">
+    developed by yovie.wibowo
+  </p>
+
+</footer>
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycbx0U3zsBn50xHyJaJx1xs2v9mvtGNPqyAmwTFufW89hU-TmSz7RWkGsvDXzlSYSf2z-Ig/exec";
+
+let allData = [];
+
+const container = document.getElementById("cardsContainer");
+const searchInput = document.getElementById("searchInput");
+const filterKategori = document.getElementById("filterKategori");
+
+async function fetchData(){
+
+  try{
+
+    const response = await fetch(API_URL);
+
+    const data = await response.json();
+
+    allData = data;
+
+    renderCards(allData);
+
+    updateStats(allData);
+
+  }catch(error){
+
+    container.innerHTML = `
+      <div style="
+        background:white;
+        padding:30px;
+        border-radius:24px;
+        color:#ef4444;
+      ">
+        Gagal mengambil data.
+      </div>
+    `;
+
+    console.error(error);
+
+  }
+
+}
+
+function renderCards(data){
+
+  container.innerHTML = "";
+
+  if(data.length === 0){
+
+    container.innerHTML = `
+      <div style="
+        background:white;
+        padding:30px;
+        border-radius:24px;
+      ">
+        Dokumen tidak ditemukan.
+      </div>
+    `;
+
+    return;
+  }
+
+  data.forEach(item => {
+
+    const card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+
+      <img src="${item.cover_url}" alt="${item.judul}">
+
+      <div class="card-content">
+
+        <span class="badge">
+          ${item.kategori}
+        </span>
+
+        <h3>
+          ${item.judul}
+        </h3>
+
+        <div class="meta">
+          Tahun: ${item.tahun}<br>
+          Tanggal Rilis: ${item.tanggal_rilis}
+        </div>
+
+        <div class="buttons">
+
+          <a
+            href="${item.pdf_url}"
+            target="_blank"
+            class="btn btn-primary"
+          >
+            Download Backup
+          </a>
+
+          <a
+            href="${item.bps_url}"
+            target="_blank"
+            class="btn btn-secondary"
+          >
+            Website BPS
+          </a>
+
+        </div>
+
+      </div>
+
+    `;
+
+    container.appendChild(card);
+
+  });
+
+}
+
+function updateStats(data){
+
+  document.getElementById("totalDocs").textContent =
+    data.length;
+
+  document.getElementById("totalPublikasi").textContent =
+    data.filter(item => item.kategori === "Publikasi").length;
+
+  document.getElementById("totalBRS").textContent =
+    data.filter(item => item.kategori === "BRS").length;
+
+  const years = data.map(item => Number(item.tahun));
+
+  document.getElementById("latestYear").textContent =
+    Math.max(...years);
+
+}
+
+function filterData(){
+
+  const keyword = searchInput.value.toLowerCase();
+
+  const kategori = filterKategori.value;
+
+  const filtered = allData.filter(item => {
+
+    const cocokKeyword =
+      item.judul.toLowerCase().includes(keyword) ||
+      item.keyword.toLowerCase().includes(keyword);
+
+    const cocokKategori =
+      kategori === "all" || item.kategori === kategori;
+
+    return cocokKeyword && cocokKategori;
+
+  });
+
+  renderCards(filtered);
+
+}
+
+searchInput.addEventListener("input", filterData);
+
+filterKategori.addEventListener("change", filterData);
+
+fetchData();
+
+</script>
+
+</body>
+</html>
